@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d0c" />
+  <title>KeyFlow — Typing Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">K</span>
+      <span>keyflow<span class="brand-dot">.</span></span>
+    </a>
+    <div class="nav-right">
+      <span class="live-dot"></span>
+      <span class="nav-label">TYPING LAB</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span></span> THE ULTIMATE TYPING TEST</div>
+      <h1>Find your <span>flow.</span></h1>
+      <p class="subtitle">Test your speed. Improve your accuracy. Beat your best.</p>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <div class="stat-top"><span>YOUR SPEED</span><span class="stat-symbol">↗</span></div>
+        <div class="stat-value" id="wpm">0 <small>WPM</small></div>
+        <div class="stat-foot">Words per minute</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>ACCURACY</span><span class="stat-symbol">◎</span></div>
+        <div class="stat-value" id="accuracy">100<small>%</small></div>
+        <div class="stat-foot">Typing precision</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>TIME LEFT</span><span class="stat-symbol">◷</span></div>
+        <div class="stat-value" id="time">30<small>s</small></div>
+        <div class="stat-foot">Countdown timer</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>MISTAKES</span><span class="stat-symbol">⌁</span></div>
+        <div class="stat-value" id="errors">0</div>
+        <div class="stat-foot">Incorrect characters</div>
+      </article>
+    </section>
+
+    <section class="test-card">
+      <div class="test-header">
+        <div>
+          <div class="section-kicker">01 / CONFIGURATION</div>
+          <h2>Set your pace</h2>
+        </div>
+        <div class="duration-options" id="durationOptions">
+          <button class="duration-btn" data-time="15">15s</button>
+          <button class="duration-btn active" data-time="30">30s</button>
+          <button class="duration-btn" data-time="60">60s</button>
+        </div>
+      </div>
+
+      <div class="progress-info">
+        <span>SESSION PROGRESS</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="typing-area" id="typingArea">
+        <div class="typing-label">
+          <span class="section-kicker">02 / TYPE THE TEXT BELOW</span>
+          <span class="typing-hint">Click here and start typing</span>
+        </div>
+        <div class="text-display" id="textDisplay"></div>
+        <textarea id="typingInput" class="typing-input" spellcheck="false"
+          autocomplete="off" autocapitalize="off" aria-label="Type the displayed paragraph"
+          placeholder=""></textarea>
+        <div class="start-overlay" id="startOverlay">
+          <span class="enter-icon">↵</span>
+          <span>Start typing to begin</span>
+        </div>
+      </div>
+
+      <div class="test-footer">
+        <div class="keyboard-hint"><kbd>Tab</kbd> + <kbd>Enter</kbd> <span>Restart test</span></div>
+        <button class="restart-btn" id="restartBtn"><span>↻</span> Restart test</button>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="info-card">
+        <div class="info-icon">⌨</div>
+        <div><h3>Stay consistent</h3><p>Focus on accuracy first. Speed will follow with practice.</p></div>
+      </article>
+      <article class="info-card best-card">
+        <div class="info-icon">✦</div>
+        <div><h3>Personal best</h3><p><strong id="bestScore">0 WPM</strong> <span class="best-caption">Your highest speed for this duration</span></p></div>
+      </article>
+    </section>
+
+    <section class="result-panel hidden" id="resultPanel">
+      <div class="result-icon">✦</div>
+      <div class="section-kicker">SESSION COMPLETE</div>
+      <h2>Test finished<span>.</span></h2>
+      <p class="result-message" id="resultMessage">Nice work! Keep practicing.</p>
+      <div class="result-stats">
+        <div><strong id="finalWpm">0</strong><span>WPM</span></div>
+        <div><strong id="finalAccuracy">100%</strong><span>ACCURACY</span></div>
+        <div><strong id="finalErrors">0</strong><span>MISTAKES</span></div>
+      </div>
+      <button class="restart-btn result-restart" id="tryAgainBtn">↻ Try again</button>
+    </section>
+  </main>
+
+  <footer><span>KEYFLOW © 2026</span><span>BUILT TO HELP YOU IMPROVE.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
